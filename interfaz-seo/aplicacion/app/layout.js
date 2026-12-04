@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { urlPublica, urlSitio, imagenCompartir } from '../lib/sitio';
+import { urlPublica, urlSitio, imagenesCompartir } from '../lib/sitio';
 import './estilos.css';
 const tituloInicio = 'Pays y galletas de Casa de Jesús | Tienda de demostración';
 const descripcionInicio =
@@ -13,7 +13,7 @@ export const metadata = {
   description: descripcionInicio,
   robots: { index: !!urlPublica(), follow: true },
   openGraph: {
-    images: [imagenCompartir],
+    images: imagenesCompartir,
     title: tituloInicio,
     description: descripcionInicio,
     type: 'website',

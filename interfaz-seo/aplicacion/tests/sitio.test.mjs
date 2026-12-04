@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const codigo = await readFile(new URL('../lib/sitio.js', import.meta.url), 'utf8');
-const { urlPublica, canonical } = await import(
+const { urlPublica, canonical, urlSitio } = await import(
   `data:text/javascript;base64,${Buffer.from(codigo).toString('base64')}`
 );
 test('requiere catálogo validado y dominio HTTPS antes de construir URL públicas', () => {
@@ -45,6 +45,53 @@ test('la exportacion estatica conserva noindex aun con catalogo validado', () =>
     process.env.SITE_URL = 'https://ejemplo.invalid';
     assert.equal(urlPublica(), null);
     assert.equal(canonical('/catalogo'), undefined);
+  } finally {
+    process.env = previo;
+  }
+});
+
+test('la URL de demostración admite HTTPS y una subruta de exportación válida', () => {
+  const previo = { ...process.env };
+  try {
+    process.env.CASA_JESUS_STATIC = '1';
+    process.env.CATALOGO_VALIDADO = 'true';
+    process.env.SITE_URL = 'https://tienda.example.invalid';
+    process.env.SITIO_DEMO_URL = 'https://demo.example.invalid:8443/tienda/demo-1/';
+    assert.equal(urlSitio(), 'https://demo.example.invalid:8443/tienda/demo-1');
+    assert.equal(urlPublica(), null);
+    assert.equal(canonical('/catalogo'), undefined);
+
+    process.env.SITIO_DEMO_URL = 'https://demo.example.invalid/';
+    assert.equal(urlSitio(), 'https://demo.example.invalid');
+
+    delete process.env.CASA_JESUS_STATIC;
+    assert.equal(urlSitio(), 'https://tienda.example.invalid');
+  } finally {
+    process.env = previo;
+  }
+});
+
+test('la URL de demostración rechaza credenciales, sufijos y caracteres inseguros', () => {
+  const previo = { ...process.env };
+  try {
+    process.env.CASA_JESUS_STATIC = '1';
+    delete process.env.SITIO_DEMO_URL;
+    assert.equal(urlSitio(), null);
+    for (const valor of [
+      'http://demo.example.invalid/tienda',
+      'https:///demo.example.invalid/tienda',
+      'https://user:pass@demo.example.invalid/tienda',
+      'https://demo.example.invalid/tienda?',
+      'https://demo.example.invalid/tienda#',
+      'https://demo.example.invalid/tienda/../otra',
+      'https://demo.example.invalid/tienda%2Fotra',
+      'https://demo.example.invalid/tienda</script>',
+      'https://demo.example.invalid/tienda\n',
+      'https://demo.example.invalid:99999/tienda',
+    ]) {
+      process.env.SITIO_DEMO_URL = valor;
+      assert.equal(urlSitio(), null, valor);
+    }
   } finally {
     process.env = previo;
   }

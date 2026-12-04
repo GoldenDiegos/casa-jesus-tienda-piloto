@@ -8,6 +8,8 @@ export const productos = [
     precio: 250,
     descripcion:
       'Pay de queso cremoso con base de galleta. Presentación de ejemplo para compartir.',
+    descripcionSeo:
+      'Pay de queso cremoso con base de galleta en una presentación de ejemplo de 8 rebanadas.',
     presentacion: 'Entero · 8 rebanadas',
     color: '#edc9a7',
     simbolo: '◒',
@@ -20,6 +22,8 @@ export const productos = [
     categoria: 'Pays',
     precio: 230,
     descripcion: 'Pay de limón con base de galleta. Descripción y precio de ejemplo.',
+    descripcionSeo:
+      'Pay de limón con base de galleta. La ficha muestra un pay entero de 8 rebanadas como ejemplo.',
     presentacion: 'Entero · 8 rebanadas',
     color: '#e8dcaa',
     simbolo: '◒',
@@ -32,6 +36,8 @@ export const productos = [
     categoria: 'Galletas',
     precio: 90,
     descripcion: 'Galletas de mantequilla para acompañar tu café. Contenido de ejemplo.',
+    descripcionSeo:
+      'Galletas de mantequilla para acompañar el café, en una caja de 12 piezas en el catálogo de demostración.',
     presentacion: 'Caja · 12 piezas',
     color: '#e9cfae',
     simbolo: '✿',
@@ -44,6 +50,8 @@ export const productos = [
     categoria: 'Galletas',
     precio: 100,
     descripcion: 'Galletas de avena en una presentación para compartir. Contenido de ejemplo.',
+    descripcionSeo:
+      'Galletas de avena para compartir en una caja de 12 piezas. Aparecen como agotadas en la demostración.',
     presentacion: 'Caja · 12 piezas',
     color: '#dcc2a7',
     simbolo: '✿',

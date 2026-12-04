@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { obtenerProducto, productos, moneda } from '../../../lib/productos';
 import Agregar from '../../../components/Agregar';
-import { canonical, urlSitio, imagenCompartir } from '../../../lib/sitio';
+import { canonical, urlSitio, imagenesCompartir } from '../../../lib/sitio';
 export function generateStaticParams() {
   return productos.map((p) => ({ slug: p.slug }));
 }
@@ -10,14 +10,15 @@ export async function generateMetadata({ params }) {
   const p = obtenerProducto((await params).slug);
   if (!p) return { title: 'Producto no encontrado' };
   const url = canonical(`/productos/${p.slug}`);
+  const descripcion = p.descripcionSeo ?? p.descripcion;
   return {
     title: p.nombre,
-    description: p.descripcion,
+    description: descripcion,
     ...(url ? { alternates: { canonical: url } } : {}),
     openGraph: {
-      images: [imagenCompartir],
+      images: imagenesCompartir,
       title: `${p.nombre} | Casa de Jesús`,
-      description: p.descripcion,
+      description: descripcion,
       ...(url ? { url } : {}),
     },
   };
@@ -47,7 +48,7 @@ export default async function Producto({ params }) {
       {migas && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(migas) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(migas).replace(/</g, '\\u003c') }}
         />
       )}
       <nav aria-label="Ruta de navegación" className="migas">
