@@ -1,20 +1,21 @@
 import Link from 'next/link';
 import { urlPublica, urlSitio, imagenCompartir } from '../lib/sitio';
 import './estilos.css';
+const tituloInicio = 'Pays y galletas de Casa de Jesús | Tienda de demostración';
+const descripcionInicio =
+  'Explora el catálogo de pays y galletas de Casa de Jesús, A.C. y conoce cómo funciona el recorrido de compra en esta demostración académica.';
 export const metadata = {
   ...(urlSitio() ? { metadataBase: new URL(new URL(urlSitio()).origin) } : {}),
   title: {
-    default: 'Pays y galletas de Casa de Jesús | Tienda de demostración',
+    default: tituloInicio,
     template: '%s | Casa de Jesús',
   },
-  description:
-    'Conoce la propuesta de tienda en línea para Casa de Jesús, A.C. Demostración académica con productos de ejemplo.',
+  description: descripcionInicio,
   robots: { index: !!urlPublica(), follow: true },
   openGraph: {
     images: [imagenCompartir],
-    title: 'Pays y galletas de Casa de Jesús | Tienda de demostración',
-    description:
-      'Conoce la propuesta de tienda en línea para Casa de Jesús, A.C. Demostración académica con productos de ejemplo.',
+    title: tituloInicio,
+    description: descripcionInicio,
     type: 'website',
     locale: 'es_MX',
   },
