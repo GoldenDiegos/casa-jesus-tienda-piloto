@@ -54,4 +54,6 @@ npm run build
 
 La subruta anterior es histórica; no debe asignarse al servidor nuevo sin conocer su dirección. `npm run build:demo` genera una copia estática aparte en `../qa/`. Para verificarla se pasa al script la ruta de esa exportación y, si corresponde, la subruta del destino: `npm run verificar:exportacion -- RUTA_DE_EXPORTACION SUBRUTA`. Antes de compilar para otro destino, comprobar la configuración de `NEXT_PUBLIC_BASE_PATH` y las demás variables con ese destino concreto.
 
+Para una instalación bajo subruta, `SITE_URL` contiene únicamente el origen HTTPS. `NEXT_PUBLIC_BASE_PATH` contiene la subruta que usan las direcciones canónicas, las migas y el sitemap. Si el dominio se comparte con otros sitios, el administrador debe anunciar el sitemap desde el `robots.txt` de la raíz del dominio.
+
 El código usa `SITIO_DEMO_URL`, cuando existe, para las direcciones absolutas de las migas de pan y de la imagen compartida. No debe apuntar a la dirección antigua. Para una compilación local sin URL de demo, quitar esa variable de la sesión de PowerShell (`Remove-Item Env:SITIO_DEMO_URL -ErrorAction SilentlyContinue`); definirla solo cuando se confirme una dirección HTTPS del nuevo destino. Sin una URL configurada se omite la imagen Open Graph para evitar enlaces a `localhost`; inspeccionar el HTML final antes de publicar.

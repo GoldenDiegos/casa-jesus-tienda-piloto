@@ -13,14 +13,19 @@ export function urlPublica() {
       url.hash
     )
       return null;
-    return url.origin;
+    return `${url.origin}${process.env.NEXT_PUBLIC_BASE_PATH || ''}`;
   } catch {
     return null;
   }
 }
 export function canonical(ruta) {
   const base = urlPublica();
-  return base ? `${base}${ruta}` : undefined;
+  return base ? urlRuta(base, ruta) : undefined;
+}
+
+export function urlRuta(base, ruta) {
+  if (process.env.CASA_JESUS_STATIC === '1') return `${base}${ruta}${ruta === '/' ? '' : '/'}`;
+  return ruta === '/' && new URL(base).pathname !== '/' ? base : `${base}${ruta}`;
 }
 
 // Admite una autoridad HTTPS y las mismas subrutas que NEXT_PUBLIC_BASE_PATH.

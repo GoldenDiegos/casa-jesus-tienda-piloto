@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const codigo = await readFile(new URL('../lib/sitio.js', import.meta.url), 'utf8');
-const { urlPublica, canonical, urlSitio } = await import(
+const { urlPublica, canonical, urlRuta, urlSitio } = await import(
   `data:text/javascript;base64,${Buffer.from(codigo).toString('base64')}`
 );
 test('requiere catálogo validado y dominio HTTPS antes de construir URL públicas', () => {
@@ -50,6 +50,22 @@ test('la exportacion estatica conserva noindex aun con catalogo validado', () =>
   }
 });
 
+test('la canonical y la URL pública incluyen la subruta publicada', () => {
+  const previo = { ...process.env };
+  try {
+    delete process.env.CASA_JESUS_STATIC;
+    process.env.CATALOGO_VALIDADO = 'true';
+    process.env.SITE_URL = 'https://ejemplo.invalid';
+    process.env.NEXT_PUBLIC_BASE_PATH = '/tienda';
+    assert.equal(urlPublica(), 'https://ejemplo.invalid/tienda');
+    assert.equal(urlSitio(), 'https://ejemplo.invalid/tienda');
+    assert.equal(canonical('/'), 'https://ejemplo.invalid/tienda');
+    assert.equal(canonical('/catalogo'), 'https://ejemplo.invalid/tienda/catalogo');
+  } finally {
+    process.env = previo;
+  }
+});
+
 test('la URL de demostración admite HTTPS y una subruta de exportación válida', () => {
   const previo = { ...process.env };
   try {
@@ -58,6 +74,8 @@ test('la URL de demostración admite HTTPS y una subruta de exportación válida
     process.env.SITE_URL = 'https://tienda.example.invalid';
     process.env.SITIO_DEMO_URL = 'https://demo.example.invalid:8443/tienda/demo-1/';
     assert.equal(urlSitio(), 'https://demo.example.invalid:8443/tienda/demo-1');
+    assert.equal(urlRuta(urlSitio(), '/'), 'https://demo.example.invalid:8443/tienda/demo-1/');
+    assert.equal(urlRuta(urlSitio(), '/catalogo'), 'https://demo.example.invalid:8443/tienda/demo-1/catalogo/');
     assert.equal(urlPublica(), null);
     assert.equal(canonical('/catalogo'), undefined);
 
