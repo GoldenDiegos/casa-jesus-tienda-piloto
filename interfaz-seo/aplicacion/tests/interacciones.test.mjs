@@ -144,6 +144,49 @@ test('catálogo filtra por búsqueda y categoría y comunica resultados vacíos'
   assert.ok(screen.getByText('No encontramos productos'));
   cleanup();
 });
+
+test('el catálogo muestra seis fichas y ubica cada producto nuevo en su categoría', (t) => {
+  t.after(cleanup);
+  render(React.createElement(Catalogo, { productos: deps['../lib/productos'].productos }));
+  assert.equal(screen.getAllByRole('article').length, 6);
+  const categoria = screen.getByLabelText('Categoría');
+  const pay = 'Pay de manzana';
+  const galletas = 'Galletas con chispas de chocolate';
+
+  fireEvent.change(categoria, { target: { value: 'Pays' } });
+  assert.equal(screen.getAllByRole('article').length, 3);
+  assert.equal(
+    screen.getByRole('link', { name: pay }).getAttribute('href'),
+    '/productos/pay-de-manzana',
+  );
+  assert.equal(screen.queryByRole('link', { name: galletas }), null);
+
+  fireEvent.change(categoria, { target: { value: 'Galletas' } });
+  assert.equal(screen.getAllByRole('article').length, 3);
+  assert.equal(
+    screen.getByRole('link', { name: galletas }).getAttribute('href'),
+    '/productos/galletas-con-chispas-de-chocolate',
+  );
+  assert.equal(screen.queryByRole('link', { name: pay }), null);
+  assert.ok(screen.getByAltText(/tres galletas con chispas de chocolate/));
+});
+
+test('las dos fichas nuevas llegan con sus importes de ejemplo al carrito', async (t) => {
+  t.after(cleanup);
+  localStorage.clear();
+  for (const slug of ['pay-de-manzana', 'galletas-con-chispas-de-chocolate']) {
+    render(React.createElement(Agregar, { slug }));
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar al carrito' }));
+    assert.match(screen.getByRole('status').textContent, /Producto agregado/);
+    cleanup();
+  }
+
+  render(React.createElement(Carrito));
+  assert.ok(await screen.findByRole('heading', { name: 'Pay de manzana' }));
+  assert.ok(screen.getByRole('heading', { name: 'Galletas con chispas de chocolate' }));
+  const total = screen.getByText('Total de ejemplo').parentElement;
+  assert.equal(total.lastElementChild.textContent, deps['../lib/productos'].moneda(350));
+});
 test('donativo opcional se suma de forma separada y llega al resumen', async () => {
   localStorage.clear();
   localStorage.setItem(

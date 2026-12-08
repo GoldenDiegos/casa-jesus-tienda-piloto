@@ -7,6 +7,8 @@ const rutas = [
   '/productos/pay-de-limon',
   '/productos/galletas-de-mantequilla',
   '/productos/galletas-de-avena',
+  '/productos/pay-de-manzana',
+  '/productos/galletas-con-chispas-de-chocolate',
   '/carrito',
   '/checkout',
   '/donar',

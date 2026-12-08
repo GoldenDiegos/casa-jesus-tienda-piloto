@@ -59,6 +59,32 @@ export const productos = [
     alt: 'Ilustración de ejemplo de galletas de avena en un plato',
     disponible: false,
   },
+  {
+    slug: 'pay-de-manzana',
+    nombre: 'Pay de manzana',
+    categoria: 'Pays',
+    precio: 240,
+    descripcion: 'Pay de manzana con cubierta de masa trenzada. Presentación y precio de ejemplo.',
+    descripcionSeo:
+      'Consulta la ficha de pay de manzana con cubierta trenzada, en una presentación de ejemplo de 8 rebanadas.',
+    presentacion: 'Entero · 8 rebanadas',
+    color: '#e7c7aa',
+    imagen: `${basePath}/imagenes/pay-de-manzana-ilustracion.svg`,
+    alt: 'Ilustración de un pay de manzana entero con cubierta de masa trenzada',
+  },
+  {
+    slug: 'galletas-con-chispas-de-chocolate',
+    nombre: 'Galletas con chispas de chocolate',
+    categoria: 'Galletas',
+    precio: 110,
+    descripcion: 'Galletas con chispas de chocolate en una caja para compartir. Contenido y precio de ejemplo.',
+    descripcionSeo:
+      'Explora la ficha de galletas con chispas de chocolate, en una caja de 12 piezas del catálogo de demostración.',
+    presentacion: 'Caja · 12 piezas',
+    color: '#dfc0a1',
+    imagen: `${basePath}/imagenes/galletas-con-chispas-de-chocolate-ilustracion.svg`,
+    alt: 'Ilustración de tres galletas con chispas de chocolate sobre un plato',
+  },
 ];
 export const obtenerProducto = (slug) => productos.find((p) => p.slug === slug);
 export const moneda = (valor) =>

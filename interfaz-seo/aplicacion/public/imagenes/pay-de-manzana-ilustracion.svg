@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#e7c7aa"/>
+  <ellipse cx="300" cy="307" rx="201" ry="41" fill="#be987b"/>
+  <ellipse cx="300" cy="281" rx="188" ry="49" fill="#fff8ed"/>
+  <path d="M142 229h316l-9 35c-10 26-289 26-298 0z" fill="#ac7348"/>
+  <ellipse cx="300" cy="225" rx="158" ry="56" fill="#cf965c"/>
+  <ellipse cx="300" cy="217" rx="143" ry="45" fill="#ad623f"/>
+  <clipPath id="cubierta">
+    <ellipse cx="300" cy="217" rx="143" ry="45"/>
+  </clipPath>
+  <g clip-path="url(#cubierta)" fill="none" stroke-width="11">
+    <path d="m148 207 113 62m-84-80 144 80m-112-102 172 102m-113-102 172 102m-109-102 138 81m-75-81 88 51" stroke="#e9b272"/>
+    <path d="m127 240 136-77m-92 100 166-96m-100 102 165-96m-97 96 151-88m-86 88 107-63" stroke="#f2c289"/>
+  </g>
+  <ellipse cx="300" cy="217" rx="150" ry="50" fill="none" stroke="#dda368" stroke-width="10"/>
+</svg>

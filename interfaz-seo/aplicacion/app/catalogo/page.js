@@ -3,7 +3,7 @@ import { productos } from '../../lib/productos';
 import { canonical, imagenesCompartir } from '../../lib/sitio';
 const titulo = 'Catálogo de pays y galletas';
 const descripcion =
-  'Consulta las fichas de pays de queso y limón y de galletas de mantequilla y avena. Los precios y la disponibilidad son de ejemplo.';
+  'Explora seis fichas de pays y galletas, desde pay de manzana hasta galletas con chispas de chocolate. Precios y disponibilidad de ejemplo.';
 export function generateMetadata() {
   const url = canonical('/catalogo');
   return {
