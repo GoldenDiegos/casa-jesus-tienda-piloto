@@ -78,6 +78,30 @@ test('cierre requiere opciones y confirma solo el recorrido simulado', async () 
   fireEvent.change(screen.getByLabelText('Horario'), { target: { value: '10:00–12:00' } });
   fireEvent.click(finalizar);
   assert.match(screen.getByRole('status').textContent, /No se realizó ningún pedido ni cargo/);
+  assert.equal(screen.getByLabelText('Punto de entrega').disabled, true);
+  assert.equal(screen.getByLabelText('Horario').disabled, true);
+  assert.equal(document.activeElement, screen.getByRole('status').firstElementChild);
+  cleanup();
+});
+
+test('la cantidad inválida se marca y se relaciona con su mensaje de error', () => {
+  localStorage.clear();
+  render(React.createElement(Agregar, { slug: 'pay-de-queso' }));
+  const cantidad = screen.getByLabelText('Cantidad');
+  const agregar = screen.getByRole('button', { name: 'Agregar al carrito' });
+  fireEvent.change(cantidad, { target: { value: '100' } });
+  fireEvent.click(agregar);
+  const estado = screen.getByRole('status');
+  assert.equal(cantidad.getAttribute('aria-invalid'), 'true');
+  assert.equal(cantidad.getAttribute('aria-describedby'), estado.id);
+  assert.match(estado.textContent, /cantidad entre 1 y 99/);
+  assert.deepEqual(deps['../lib/carrito'].leerCarrito(), []);
+
+  fireEvent.change(cantidad, { target: { value: '2' } });
+  assert.equal(cantidad.getAttribute('aria-invalid'), 'false');
+  assert.equal(estado.textContent, '');
+  fireEvent.click(agregar);
+  assert.match(estado.textContent, /Producto agregado/);
   cleanup();
 });
 test('cierre valida cada opción por separado y mueve el foco al primer campo faltante', async () => {

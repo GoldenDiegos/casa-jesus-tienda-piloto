@@ -68,6 +68,7 @@ export default function Checkout() {
           <select
             ref={puntoRef}
             required
+            disabled={confirmado}
             value={punto}
             onChange={(e) => setPunto(e.target.value)}
             aria-describedby={error ? 'error-entrega' : undefined}
@@ -83,6 +84,7 @@ export default function Checkout() {
           <select
             ref={horarioRef}
             required
+            disabled={confirmado}
             value={horario}
             onChange={(e) => setHorario(e.target.value)}
             aria-describedby={error ? 'error-entrega' : undefined}
