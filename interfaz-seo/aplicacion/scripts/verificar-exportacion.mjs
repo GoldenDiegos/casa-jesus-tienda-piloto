@@ -30,13 +30,17 @@ for (const ruta of rutas) {
     const html = await readFile(archivo, 'utf8');
     if (!/<meta name="robots" content="noindex,\s*follow"/i.test(html))
       throw new Error('Falta noindex en la demostración');
+    const iconos = [...html.matchAll(/<link\s+rel="icon"\s+href="([^"?#]+)(?:[?#][^"]*)?"/gi)];
+    if (!iconos.some(([, direccion]) => direccion === `${basePath}/icon.svg`))
+      throw new Error('Falta el enlace al icono del sitio en la subruta esperada');
     const direcciones = [...html.matchAll(/(?:src|href)="(\/[^"?#]*)"/g)].map((m) => m[1]);
     for (const direccion of direcciones) {
       if (basePath && !direccion.startsWith(basePath + '/'))
         throw new Error('Ruta sin subruta: ' + direccion);
     }
     const recursos = direcciones.filter(
-      (x) => x.includes('/_next/static/') || x.includes('/imagenes/'),
+      (x) => x.includes('/_next/static/') || x.includes('/imagenes/') ||
+        x === `${basePath}/icon.svg` || x === `${basePath}/favicon.ico`,
     );
     for (const direccion of direcciones.filter((x) => !recursos.includes(x))) {
       await access(join(raiz, direccion.slice(basePath.length), 'index.html'));
@@ -64,6 +68,16 @@ try {
 } catch (error) {
   errores++;
   console.error(`ERROR sitemap.xml: ${error.message}`);
+}
+try {
+  await access(join(raiz, 'icon.svg'));
+  const favicon = await readFile(join(raiz, 'favicon.ico'));
+  if (favicon.length < 22 || favicon.readUInt32LE(0) !== 0x00010000)
+    throw new Error('Formato ICO inválido');
+  console.log('OK icon.svg y favicon.ico: iconos presentes en la exportación');
+} catch (error) {
+  errores++;
+  console.error(`ERROR iconos del sitio: ${error.message}`);
 }
 if (errores) {
   console.error(`Revisión incompleta: ${errores} error(es).`);
