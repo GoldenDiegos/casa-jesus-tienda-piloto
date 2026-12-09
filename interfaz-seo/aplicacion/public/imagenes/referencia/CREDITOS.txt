@@ -1,0 +1,48 @@
+Créditos de las fotografías de referencia
+Catálogo de demostración de Casa de Jesús
+
+Las copias WebP conservan el encuadre completo y la relación de aspecto.
+Se exportaron con calidad 82 y sin EXIF. La interfaz puede mostrar un
+encuadre distinto según la pantalla.
+
+pay-queso.webp (720 × 960 px)
+Título original: Plain cheesecake.jpg
+Autor: stu_spivack. Hohum ajustó el balance de color en la revisión de 2014.
+Fuente: https://commons.wikimedia.org/wiki/File:Plain_cheesecake.jpg
+Licencia del WebP: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
+Transformaciones: reducción del JPEG original a un máximo de 960 px por lado y conversión a WebP.
+
+pay-limon.webp (960 × 720 px)
+Título original: Lemon Icebox Pie.jpg
+Autor: Jerry Stratton — https://hoboes.com/Mimsy
+Fuente: https://commons.wikimedia.org/wiki/File:Lemon_Icebox_Pie.jpg
+Licencia del WebP: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Transformaciones: conversión de la miniatura JPEG de Commons de 960 × 720 px a WebP.
+
+galletas-mantequilla.webp (960 × 898 px)
+Título original: Tasty Butter Cookies.jpg
+Autora: UmaDeshpande
+Fuente: https://commons.wikimedia.org/wiki/File:Tasty_Butter_Cookies.jpg
+Licencia del WebP: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Transformaciones: aplicación de la orientación EXIF, reducción del JPEG original a un máximo de 960 px por lado y conversión a WebP.
+
+galletas-avena.webp (960 × 720 px)
+Título original: Oatmeal Cookies.jpg
+Autora o autor: Cookbook2015
+Fuente: https://commons.wikimedia.org/wiki/File:Oatmeal_Cookies.jpg
+Licencia del WebP: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Transformaciones: conversión de la miniatura JPEG de Commons a WebP.
+
+pay-manzana.webp (960 × 640 px)
+Título original: Fruit Pie.jpg
+Autora: Lisa Redfern (Lisafern en Commons)
+Fuente: https://commons.wikimedia.org/wiki/File:Fruit_Pie.jpg
+Licencia del WebP: CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Transformaciones: conversión de la miniatura JPEG de Commons a sRGB desde su perfil de color y a WebP.
+
+galletas-chispas.webp (960 × 720 px)
+Título original: Chocolate chip cookies 3.jpg
+Autora o autor: Doriguzzi
+Fuente: https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_3.jpg
+Licencia del WebP: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Transformaciones: conversión de la miniatura JPEG de Commons a sRGB desde su perfil de color y a WebP.

@@ -27,10 +27,6 @@ export default function Layout({ children }) {
         <a className="saltar" href="#contenido">
           Ir al contenido
         </a>
-        <p className="aviso" role="note">
-          Demostración académica: productos, precios, inventario, pagos, entregas y donativos son de
-          ejemplo. No se cobra ni se guarda ningún pedido.
-        </p>
         <header className="cabecera">
           <Link href="/" className="marca">
             <span className="marca-icono">♥</span>

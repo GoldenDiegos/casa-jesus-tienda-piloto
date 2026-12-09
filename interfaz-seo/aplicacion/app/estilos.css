@@ -48,14 +48,6 @@ select {
 .saltar:focus {
   top: 1rem;
 }
-.aviso {
-  text-align: center;
-  background: var(--verde-oscuro);
-  color: #fff;
-  padding: 0.6rem 1rem;
-  margin: 0;
-  font-size: 1rem;
-}
 .cabecera {
   max-width: 1280px;
   margin: auto;
@@ -221,25 +213,21 @@ nav a:hover,
   gap: 1.5rem;
 }
 .producto {
+  display: flex;
+  flex-direction: column;
   background: #fff;
   border: 1px solid var(--linea);
 }
 .producto-imagen {
-  min-height: 240px;
-  display: grid;
-  place-items: center;
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  color: #a5633e;
-}
-.producto-imagen span {
-  font-size: 9rem;
-  line-height: 1;
-  transition: transform 0.2s;
-}
-.producto-imagen:hover span {
-  transform: scale(1.05);
 }
 .producto-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 1.2rem;
 }
 .producto-info h3 {
@@ -257,7 +245,8 @@ nav a:hover,
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
 }
 .como {
   background: #f0e9df;
@@ -449,12 +438,6 @@ footer a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.7rem;
   }
-  .producto-imagen {
-    min-height: 150px;
-  }
-  .producto-imagen span {
-    font-size: 6rem;
-  }
   .producto-info {
     padding: 0.8rem;
   }
@@ -556,7 +539,6 @@ footer a {
   font-weight: 700;
   color: #783f30;
 }
-.producto-imagen img,
 .detalle-imagen img {
   display: block;
   width: 100%;
@@ -564,10 +546,26 @@ footer a {
   object-fit: cover;
 }
 .producto-imagen img {
-  transition: transform 0.2s;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-.producto-imagen:hover img {
-  transform: scale(1.03);
+.foto-referencia {
+  min-width: 0;
+  margin: 0;
+}
+.credito-imagen {
+  font-size: 0.875rem;
+}
+.foto-referencia figcaption {
+  margin-top: 0.65rem;
+}
+.credito-imagen a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 .detalle-imagen img {
   align-self: stretch;

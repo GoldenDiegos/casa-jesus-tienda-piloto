@@ -40,6 +40,36 @@ const Checkout = (await cargar('components/Checkout', deps)).default;
 const Donar = (await cargar('components/Donar', deps)).default;
 const tarjeta = await cargar('components/Tarjeta', deps);
 const Catalogo = (await cargar('components/Catalogo', { './Tarjeta': tarjeta })).default;
+const Producto = (await cargar('app/productos/[slug]/page', {
+  '../../../lib/productos': deps['../lib/productos'],
+  '../../../lib/sitio': await cargar('lib/sitio'),
+  '../../../components/Agregar': { default: Agregar, __esModule: true },
+})).default;
+
+test('cada ficha presenta un destino de atribución, una fuente y la licencia del WebP', async (t) => {
+  t.after(cleanup);
+  for (const { slug, creditoImagen } of deps['../lib/productos'].productos) {
+    render(await Producto({ params: Promise.resolve({ slug }) }));
+    const caption = document.getElementById('credito-fotografia');
+    assert.equal(caption?.tagName, 'FIGCAPTION');
+    assert.match(caption.textContent, /Licencia del WebP/);
+    assert.equal(
+      screen.getByRole('link', { name: creditoImagen.titulo }).getAttribute('href'),
+      creditoImagen.fuente,
+    );
+    assert.equal(
+      screen.getByRole('link', { name: creditoImagen.licencia }).getAttribute('href'),
+      creditoImagen.urlLicencia,
+    );
+    if (creditoImagen.enlaceAutor) {
+      assert.equal(
+        screen.getByRole('link', { name: creditoImagen.autor }).getAttribute('href'),
+        creditoImagen.enlaceAutor,
+      );
+    }
+    cleanup();
+  }
+});
 
 test('selección, cambio de cantidad y eliminación del carrito', async () => {
   localStorage.clear();
@@ -52,7 +82,11 @@ test('selección, cambio de cantidad y eliminación del carrito', async () => {
   await screen.findByRole('button', { name: 'Aumentar cantidad de Pay de queso' });
   assert.equal(
     document.querySelector('.mini img')?.getAttribute('src'),
-    `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/imagenes/pay-de-queso-ilustracion.svg`,
+    `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/imagenes/referencia/pay-queso.webp`,
+  );
+  assert.equal(
+    screen.getByRole('link', { name: 'Fotografía de referencia de Pay de queso' }).getAttribute('href'),
+    '/productos/pay-de-queso#credito-fotografia',
   );
   fireEvent.click(screen.getByRole('button', { name: 'Aumentar cantidad de Pay de queso' }));
   assert.match(screen.getByText('Cantidad: 3').textContent, /3/);
@@ -149,6 +183,12 @@ test('el catálogo muestra seis fichas y ubica cada producto nuevo en su categor
   t.after(cleanup);
   render(React.createElement(Catalogo, { productos: deps['../lib/productos'].productos }));
   assert.equal(screen.getAllByRole('article').length, 6);
+  for (const { nombre, slug } of deps['../lib/productos'].productos) {
+    assert.equal(
+      screen.getByRole('link', { name: `Fotografía de referencia de ${nombre}` }).getAttribute('href'),
+      `/productos/${slug}#credito-fotografia`,
+    );
+  }
   const categoria = screen.getByLabelText('Categoría');
   const pay = 'Pay de manzana';
   const galletas = 'Galletas con chispas de chocolate';
@@ -168,7 +208,7 @@ test('el catálogo muestra seis fichas y ubica cada producto nuevo en su categor
     '/productos/galletas-con-chispas-de-chocolate',
   );
   assert.equal(screen.queryByRole('link', { name: pay }), null);
-  assert.ok(screen.getByAltText(/tres galletas con chispas de chocolate/));
+  assert.ok(screen.getByAltText(/galletas con chispas de chocolate apiladas/i));
 });
 
 test('las dos fichas nuevas llegan con sus importes de ejemplo al carrito', async (t) => {

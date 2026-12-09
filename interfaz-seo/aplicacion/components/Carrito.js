@@ -63,12 +63,20 @@ export default function Carrito() {
           return (
             <article key={slug} className="linea">
               <div className="mini" style={{ background: p.color }}>
-                <img src={p.imagen} alt="" />
+                <img src={p.imagen} alt="" style={{ objectPosition: p.posicionImagen }} />
               </div>
               <div>
                 <h2>
                   <Link href={`/productos/${slug}`}>{p.nombre}</Link>
                 </h2>
+                <p className="credito-imagen">
+                  <Link
+                    href={`/productos/${slug}#credito-fotografia`}
+                    aria-label={`Fotografía de referencia de ${p.nombre}`}
+                  >
+                    Fotografía de referencia
+                  </Link>
+                </p>
                 <p>{moneda(p.precio)} por pieza</p>
                 <div className="cantidad">
                   <span>Cantidad: {cantidad}</span>

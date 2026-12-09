@@ -26,6 +26,7 @@ export async function generateMetadata({ params }) {
 export default async function Producto({ params }) {
   const p = obtenerProducto((await params).slug);
   if (!p) notFound();
+  const credito = p.creditoImagen;
   const base = urlSitio();
   // Las migas usan solo nombres y direcciones reales; no incluyen precio ni disponibilidad.
   const migas = base && {
@@ -62,9 +63,28 @@ export default async function Producto({ params }) {
         </ol>
       </nav>
       <div className="detalle">
-        <div className="detalle-imagen" style={{ backgroundColor: p.color }}>
-          <img src={p.imagen} alt={p.alt} width="600" height="400" />
-        </div>
+        <figure className="foto-referencia">
+          <div className="detalle-imagen" style={{ backgroundColor: p.color }}>
+            <img
+              src={p.imagen}
+              alt={p.alt}
+              width="600"
+              height="400"
+              style={{ objectPosition: p.posicionImagen }}
+            />
+          </div>
+          <figcaption id="credito-fotografia" className="credito-imagen" tabIndex={-1}>
+            Fotografía de referencia de{' '}
+            {credito.enlaceAutor ? (
+              <a href={credito.enlaceAutor}>{credito.autor}</a>
+            ) : (
+              credito.autor
+            )}{' '}
+            · <a href={credito.fuente}>{credito.titulo}</a> · Licencia del WebP{' '}
+            <a href={credito.urlLicencia}>{credito.licencia}</a>. {credito.cambios}{' '}
+            {credito.nota} El encuadre puede variar según la pantalla.
+          </figcaption>
+        </figure>
         <div>
           <p className="sobrelinea">{p.categoria} · DEMOSTRACIÓN</p>
           <h1>{p.nombre}</h1>
@@ -72,7 +92,7 @@ export default async function Producto({ params }) {
           <p className="precio">{moneda(p.precio)}</p>
           <p>{p.presentacion}</p>
           <p className="nota">
-            Imagen ilustrativa, precio y disponibilidad de ejemplo; no representan una oferta real.
+            La fotografía, el precio y la disponibilidad forman parte de esta demostración.
           </p>
           {p.disponible === false ? (
             <p className="agotado">Agotado en esta demostración</p>
