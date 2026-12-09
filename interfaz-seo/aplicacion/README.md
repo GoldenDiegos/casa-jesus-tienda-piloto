@@ -1,8 +1,8 @@
 # Interfaz de la tienda en línea de Casa de Jesús, A.C.
 
-Demostración académica en Next.js 16 y React 19. Los productos, precios, inventario e ilustraciones son de ejemplo. El carrito se guarda en el navegador; el cierre de pedido y los donativos son simulados: no se procesan pagos, no se guardan pedidos y no se reservan entregas. Esta versión no se conecta a la base de datos de la actividad anterior.
+Demostración académica en Next.js 16 y React 19. Los productos, precios, inventario y fotografías son de ejemplo. El carrito se guarda en el navegador; el cierre de pedido y los donativos son simulados: no se procesan pagos, no se guardan pedidos y no se reservan entregas. Esta versión no se conecta a la base de datos de la actividad anterior.
 
-El catálogo de demostración reúne seis fichas en dos categorías, Pays y Galletas. Las imágenes son ilustraciones SVG. Las fotografías propias o con licencia y la validación del catálogo siguen pendientes.
+El catálogo de demostración reúne seis fichas en dos categorías, Pays y Galletas. Las fotografías con licencia son imágenes de referencia, no fotografías de productos reales de la asociación. Sus autores, fuentes, licencias y transformaciones se muestran en cada ficha y en `public/imagenes/referencia/CREDITOS.txt`. La validación del catálogo sigue pendiente.
 
 La demostración de GitHub Pages fue desactivada. El destino previsto es un servidor Windows, cuya configuración, dominio y certificado todavía están pendientes de verificar. No hay un enlace público vigente confirmado.
 
