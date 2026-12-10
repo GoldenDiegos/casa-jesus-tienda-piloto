@@ -5,6 +5,17 @@ const codigo = await readFile(new URL('../lib/sitio.js', import.meta.url), 'utf8
 const { urlPublica, canonical, urlRuta, urlSitio } = await import(
   `data:text/javascript;base64,${Buffer.from(codigo).toString('base64')}`
 );
+// Las pruebas fijan su propio entorno; se limpian las variables que trae el job de publicación.
+for (const clave of [
+  'CASA_JESUS_STATIC',
+  'CATALOGO_VALIDADO',
+  'INDEXAR_DEMO',
+  'NEXT_PUBLIC_BASE_PATH',
+  'SITE_URL',
+  'SITIO_DEMO_URL',
+]) {
+  delete process.env[clave];
+}
 test('requiere catálogo validado y dominio HTTPS antes de construir URL públicas', () => {
   const originalUrl = process.env.SITE_URL,
     originalFlag = process.env.CATALOGO_VALIDADO,
