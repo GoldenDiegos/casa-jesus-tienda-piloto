@@ -1,10 +1,25 @@
 import Link from 'next/link';
 import Tarjeta from '../components/Tarjeta';
 import { productos } from '../lib/productos';
-import { canonical } from '../lib/sitio';
+import { canonical, imagenesCompartir } from '../lib/sitio';
+const tituloInicio = 'Pays y galletas de Casa de Jesús | Tienda de demostración';
+const descripcionInicio =
+  'Explora el catálogo de pays y galletas de Casa de Jesús, A.C. y conoce cómo funciona el recorrido de compra en esta demostración académica.';
 export function generateMetadata() {
   const url = canonical('/');
-  return url ? { alternates: { canonical: url } } : {};
+  if (!url) return {};
+  // Next reemplaza el objeto openGraph completo, por eso se repiten los campos del layout.
+  return {
+    alternates: { canonical: url },
+    openGraph: {
+      images: imagenesCompartir,
+      title: tituloInicio,
+      description: descripcionInicio,
+      type: 'website',
+      locale: 'es_MX',
+      url,
+    },
+  };
 }
 export default function Inicio() {
   return (

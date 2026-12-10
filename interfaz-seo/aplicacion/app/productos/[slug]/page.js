@@ -15,6 +15,8 @@ export async function generateMetadata({ params }) {
     title: p.nombre,
     description: descripcion,
     ...(url ? { alternates: { canonical: url } } : {}),
+    // Las fichas agotadas no entran al sitemap; tampoco se piden al buscador.
+    ...(p.disponible === false ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       images: imagenesCompartir,
       title: `${p.nombre} | Casa de Jesús`,
