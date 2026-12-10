@@ -9,7 +9,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const p = obtenerProducto((await params).slug);
   if (!p) return { title: 'Producto no encontrado' };
-  const url = canonical(`/productos/${p.slug}`);
+  // Una ficha agotada lleva noindex y, por coherencia, tampoco declara canonical.
+  const url = p.disponible === false ? null : canonical(`/productos/${p.slug}`);
   const descripcion = p.descripcionSeo ?? p.descripcion;
   return {
     title: p.nombre,

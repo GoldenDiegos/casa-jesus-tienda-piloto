@@ -100,6 +100,11 @@ export default function Checkout() {
             {error}
           </p>
         )}
+        <h2>Pago de demostración</h2>
+        <p className="nota">
+          Pago: demostración. Aquí irá Mercado Pago cuando se integre; en esta versión no se pide
+          tarjeta ni se cobra nada.
+        </p>
         <p>
           No se guardan pedidos ni se envían datos. El pago y la entrega están pendientes de
           integración.
