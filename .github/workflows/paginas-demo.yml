@@ -25,6 +25,8 @@ jobs:
     env:
       CASA_JESUS_STATIC: '1'
       CATALOGO_VALIDADO: 'false'
+      INDEXAR_DEMO: 'true'
+      SITE_URL: https://goldendiegos.github.io
       NEXT_PUBLIC_BASE_PATH: /casa-jesus-tienda-piloto
       SITIO_DEMO_URL: https://goldendiegos.github.io/casa-jesus-tienda-piloto
       CASA_JESUS_ROOT: ${{ github.workspace }}/interfaz-seo
@@ -39,6 +41,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: touch out/.nojekyll
+      - run: node scripts/verificar-exportacion.mjs out /casa-jesus-tienda-piloto
       - uses: actions/upload-pages-artifact@v3
         with:
           path: interfaz-seo/aplicacion/out
