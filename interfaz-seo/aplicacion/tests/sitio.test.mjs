@@ -114,3 +114,25 @@ test('la URL de demostración rechaza credenciales, sufijos y caracteres insegur
     process.env = previo;
   }
 });
+
+test('INDEXAR_DEMO publica la exportación estática con URL HTTPS y subruta', () => {
+  const previo = { ...process.env };
+  try {
+    process.env.CASA_JESUS_STATIC = '1';
+    delete process.env.CATALOGO_VALIDADO;
+    process.env.NEXT_PUBLIC_BASE_PATH = '/tienda';
+    process.env.INDEXAR_DEMO = 'true';
+    delete process.env.SITE_URL;
+    assert.equal(urlPublica(), null);
+    process.env.SITE_URL = 'http://ejemplo.invalid';
+    assert.equal(urlPublica(), null);
+    process.env.SITE_URL = 'https://ejemplo.invalid';
+    assert.equal(urlPublica(), 'https://ejemplo.invalid/tienda');
+    assert.equal(canonical('/'), 'https://ejemplo.invalid/tienda/');
+    assert.equal(canonical('/catalogo'), 'https://ejemplo.invalid/tienda/catalogo/');
+    process.env.INDEXAR_DEMO = 'false';
+    assert.equal(urlPublica(), null);
+  } finally {
+    process.env = previo;
+  }
+});

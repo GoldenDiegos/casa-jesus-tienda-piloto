@@ -1,7 +1,11 @@
-// La URL y la indexación requieren una decisión de publicación explícita.
+// La URL y la indexación requieren una decisión de publicación explícita:
+// catálogo validado (servidor) o INDEXAR_DEMO=true, que el equipo activa para publicar
+// la demostración con inicio, catálogo y fichas indexables. Carrito, cierre y donativo
+// conservan noindex en sus propias páginas.
 export function urlPublica() {
-  if (process.env.CASA_JESUS_STATIC === '1') return null;
-  if (process.env.CATALOGO_VALIDADO !== 'true' || !process.env.SITE_URL) return null;
+  const indexarDemo = process.env.INDEXAR_DEMO === 'true';
+  if (process.env.CASA_JESUS_STATIC === '1' && !indexarDemo) return null;
+  if ((process.env.CATALOGO_VALIDADO !== 'true' && !indexarDemo) || !process.env.SITE_URL) return null;
   try {
     const url = new URL(process.env.SITE_URL);
     if (
