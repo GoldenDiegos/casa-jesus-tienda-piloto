@@ -23,13 +23,24 @@ const rutas = [
   '/checkout/',
   '/donar/',
 ];
+// Con INDEXAR_DEMO=true la demostración publica inicio, catálogo y fichas disponibles;
+// carrito, cierre, donativo y fichas agotadas siguen con noindex.
+const indexar = process.env.INDEXAR_DEMO === 'true';
+const sinIndice = new Set([
+  '/carrito/',
+  '/checkout/',
+  '/donar/',
+  '/productos/galletas-de-avena/',
+]);
+const indexables = indexar ? rutas.filter((r) => !sinIndice.has(r)) : [];
 let errores = 0;
 for (const ruta of rutas) {
   try {
     const archivo = join(raiz, ruta, 'index.html');
     const html = await readFile(archivo, 'utf8');
-    if (!/<meta name="robots" content="noindex,\s*follow"/i.test(html))
-      throw new Error('Falta noindex en la demostración');
+    const esperado = indexables.includes(ruta) ? 'index' : 'noindex';
+    if (!new RegExp(`<meta name="robots" content="${esperado},\\s*follow"`, 'i').test(html))
+      throw new Error(`Se esperaba ${esperado}, follow`);
     const iconos = [...html.matchAll(/<link\s+rel="icon"\s+href="([^"?#]+)(?:[?#][^"]*)?"/gi)];
     if (!iconos.some(([, direccion]) => direccion === `${basePath}/icon.svg`))
       throw new Error('Falta el enlace al icono del sitio en la subruta esperada');
@@ -54,7 +65,7 @@ for (const ruta of rutas) {
         throw new Error('Ruta de recurso fuera de la exportación');
       await access(destino);
     }
-    console.log(`OK ${ruta}: HTML, noindex y ${new Set(recursos).size} recursos locales presentes`);
+    console.log(`OK ${ruta}: HTML, robots correcto y ${new Set(recursos).size} recursos locales presentes`);
   } catch (error) {
     errores++;
     console.error(`ERROR ${ruta}: ${error.message}`);
@@ -63,8 +74,11 @@ for (const ruta of rutas) {
 try {
   await access(join(raiz, '.nojekyll'));
   const sitemap = await readFile(join(raiz, 'sitemap.xml'), 'utf8');
-  if (/<loc(?:\s|>)/i.test(sitemap)) throw new Error('La demo no debe declarar URL públicas');
-  console.log('OK sitemap.xml: sin URL públicas en la demostración');
+  const ubicaciones = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => new URL(m[1]).pathname);
+  const esperadas = indexables.map((r) => `${basePath}${r}`).sort();
+  if (JSON.stringify(ubicaciones.sort()) !== JSON.stringify(esperadas))
+    throw new Error(`El sitemap no coincide con las páginas indexables (${ubicaciones.length} de ${esperadas.length})`);
+  console.log(`OK sitemap.xml: ${ubicaciones.length} URL, solo páginas indexables`);
 } catch (error) {
   errores++;
   console.error(`ERROR sitemap.xml: ${error.message}`);
